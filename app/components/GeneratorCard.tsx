@@ -1,9 +1,33 @@
 "use client";
 
-import { useState, useRef, useCallback } from "react";
+import { useState, useRef, useCallback, useEffect } from "react";
 import { BoltIcon, TrashIcon, ShareIcon, QrIcon, WhatsAppIcon } from "./icons";
 import Toast from "./Toast";
 import QRCodeDisplay from "./QRCodeDisplay";
+
+interface HistoryItem {
+  url: string;
+  phone: string;
+  message: string;
+  createdAt: number;
+}
+
+const STORAGE_KEY = "zaplink_history";
+
+function loadHistory(): HistoryItem[] {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "[]");
+  } catch {
+    return [];
+  }
+}
+
+function saveToHistory(item: HistoryItem) {
+  const history = loadHistory();
+  const filtered = history.filter((h) => h.url !== item.url);
+  filtered.unshift(item);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(filtered.slice(0, 10)));
+}
 
 function formatPhone(value: string): string {
   const digits = value.replace(/\D/g, "").slice(0, 11);
@@ -21,7 +45,17 @@ export default function GeneratorCard() {
   const [showQr, setShowQr] = useState(false);
   const [copyLabel, setCopyLabel] = useState("COPIAR");
   const [toast, setToast] = useState<{ msg: string; warn?: boolean; key: number } | null>(null);
+  const [history, setHistory] = useState<HistoryItem[]>([]);
+  const [showHistory, setShowHistory] = useState(false);
   const resultRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setHistory(loadHistory());
+  }, []);
+
+  const refreshHistory = useCallback(() => {
+    setHistory(loadHistory());
+  }, []);
 
   const showToast = useCallback((msg: string, warn = false) => {
     setToast((t) => ({ msg, warn, key: (t?.key ?? 0) + 1 }));
@@ -42,6 +76,8 @@ export default function GeneratorCard() {
     setShowResult(true);
     setShowQr(false);
     showToast("✦ Link criado com sucesso!");
+    saveToHistory({ url, phone, message, createdAt: Date.now() });
+    refreshHistory();
 
     setTimeout(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }), 120);
   };
@@ -69,6 +105,24 @@ export default function GeneratorCard() {
     setGeneratedUrl("");
     setShowResult(false);
     setShowQr(false);
+  };
+
+  const handleClearHistory = () => {
+    localStorage.removeItem(STORAGE_KEY);
+    setHistory([]);
+    setShowHistory(false);
+    showToast("Histórico apagado!");
+  };
+
+  const handleLoadFromHistory = (item: HistoryItem) => {
+    setPhone(item.phone);
+    setMessage(item.message);
+    setGeneratedUrl(item.url);
+    setShowResult(true);
+    setShowQr(false);
+    setShowHistory(false);
+    showToast("✦ Link carregado do histórico!");
+    setTimeout(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }), 120);
   };
 
   const border = "1px solid rgba(0,217,111,0.15)";
@@ -308,6 +362,60 @@ export default function GeneratorCard() {
           </div>
         )}
       </div>
+
+      {/* HISTÓRICO */}
+      {history.length > 0 && (
+        <div className="mt-4">
+          <button
+            onClick={() => setShowHistory((v) => !v)}
+            className="w-full flex items-center justify-between rounded-2xl px-5 py-3.5 text-sm font-[family-name:var(--font-syne)] font-bold transition-all duration-200"
+            style={{
+              background: "#111713",
+              border,
+              color: "#6B7D70",
+            }}
+            onMouseEnter={(e) => (e.currentTarget.style.color = "#00D96F")}
+            onMouseLeave={(e) => (e.currentTarget.style.color = "#6B7D70")}
+          >
+            <span>🕓 Histórico ({history.length})</span>
+            <span style={{ fontSize: "0.65rem" }}>{showHistory ? "▲ Fechar" : "▼ Ver"}</span>
+          </button>
+
+          {showHistory && (
+            <div
+              className="mt-2 rounded-2xl overflow-hidden animate-fade-up"
+              style={{ background: "#111713", border }}
+            >
+              {history.map((item) => (
+                <button
+                  key={item.createdAt}
+                  onClick={() => handleLoadFromHistory(item)}
+                  className="w-full flex items-center gap-3 px-5 py-3.5 text-left transition-all duration-150 hover:bg-[#161C18]"
+                  style={{ borderBottom: "1px solid rgba(0,217,111,0.08)" }}
+                >
+                  <WhatsAppIcon className="w-4 h-4 shrink-0 fill-[#00D96F]" />
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm truncate" style={{ color: "#E8F0EA" }}>{item.phone}</p>
+                    {item.message && (
+                      <p className="text-xs truncate mt-0.5" style={{ color: "#6B7D70" }}>{item.message}</p>
+                    )}
+                  </div>
+                  <span className="text-xs shrink-0" style={{ color: "#6B7D70" }}>
+                    {new Date(item.createdAt).toLocaleDateString("pt-BR")}
+                  </span>
+                </button>
+              ))}
+              <button
+                onClick={handleClearHistory}
+                className="w-full py-3 text-xs font-[family-name:var(--font-syne)] font-bold transition-all duration-150 hover:bg-[#161C18]"
+                style={{ color: "#6B7D70" }}
+              >
+                Limpar histórico
+              </button>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Toast */}
       {toast && <Toast key={toast.key} message={toast.msg} warn={toast.warn} />}

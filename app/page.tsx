@@ -2,6 +2,7 @@ import Header from "./components/Header";
 import Hero from "./components/Hero";
 import GeneratorCard from "./components/GeneratorCard";
 import StatsBar from "./components/StatsBar";
+import FAQ from "./components/FAQ";
 import Footer from "./components/Footer";
 import BgGlow from "./components/BgGlow";
 
@@ -14,6 +15,7 @@ export default function Home() {
         <Hero />
         <GeneratorCard />
         <StatsBar />
+        <FAQ />
         <Footer />
       </div>
     </div>
