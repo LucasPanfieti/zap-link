@@ -1,7 +1,7 @@
 const stats = [
   { num: "100%", desc: "Grátis para sempre" },
-  { num: "0s",   desc: "Sem cadastro" },
-  { num: "∞",    desc: "Links ilimitados" },
+  { num: "0s", desc: "Sem cadastro" },
+  { num: "∞", desc: "Links ilimitados" },
 ];
 
 export default function StatsBar() {
@@ -20,12 +20,14 @@ export default function StatsBar() {
             }}
           >
             <div
-              className="font-[family-name:var(--font-syne)] font-extrabold text-[1.6rem]"
+              className="font-space font-bold text-[1.6rem]"
               style={{ color: "#00D96F" }}
             >
               {s.num}
             </div>
-            <div className="text-xs mt-1" style={{ color: "#6B7D70" }}>{s.desc}</div>
+            <div className="text-xs mt-1" style={{ color: "#6B7D70" }}>
+              {s.desc}
+            </div>
           </div>
         ))}
       </div>

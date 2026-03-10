@@ -1,37 +1,59 @@
 @import "tailwindcss";
 
 @theme {
-  --color-zap-green: #00D96F;
-  --color-zap-green-dark: #00B85C;
-  --color-zap-bg: #0A0E0B;
+  --color-zap-green: #00d96f;
+  --color-zap-green-dark: #00b85c;
+  --color-zap-bg: #0a0e0b;
   --color-zap-surface: #111713;
-  --color-zap-surface2: #161C18;
+  --color-zap-surface2: #161c18;
   --color-zap-border: rgba(0, 217, 111, 0.15);
-  --color-zap-muted: #6B7D70;
-  --color-zap-text: #E8F0EA;
+  --color-zap-muted: #6b7d70;
+  --color-zap-text: #e8f0ea;
 
   --font-syne: "Syne", sans-serif;
   --font-dm: "DM Sans", sans-serif;
+  --font-space: "Space Grotesk", sans-serif;
 }
 
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes drift {
-  from { transform: translate(0, 0) scale(1); }
-  to   { transform: translate(60px, 40px) scale(1.1); }
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(60px, 40px) scale(1.1);
+  }
 }
 
 @keyframes pulse-dot {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50%       { opacity: 0.4; transform: scale(0.65); }
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.65);
+  }
 }
 
 @keyframes slide-up {
-  from { transform: translateX(-50%) translateY(80px); }
-  to   { transform: translateX(-50%) translateY(0); }
+  from {
+    transform: translateX(-50%) translateY(80px);
+  }
+  to {
+    transform: translateX(-50%) translateY(0);
+  }
 }
 
 .animate-fade-up {

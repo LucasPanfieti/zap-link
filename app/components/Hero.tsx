@@ -17,7 +17,7 @@ export default function Hero() {
       </div>
 
       <h1
-        className="font-[family-name:var(--font-syne)] font-extrabold leading-[1.08] tracking-tight animate-fade-up-1"
+        className="font-space font-bold leading-[1.08] tracking-tight animate-fade-up-1"
         style={{ fontSize: "clamp(2.4rem, 6vw, 3.8rem)" }}
       >
         Crie seu link do{" "}
@@ -39,7 +39,8 @@ export default function Hero() {
         style={{ color: "#6B7D70" }}
       >
         Gere um link direto para conversa no WhatsApp com mensagem
-        <br className="hidden sm:block" /> pré-definida e QR Code — sem instalar nada.
+        <br className="hidden sm:block" /> pré-definida e QR Code — sem instalar
+        nada.
       </p>
     </section>
   );

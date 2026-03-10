@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Syne, DM_Sans } from "next/font/google";
+import { Syne, DM_Sans, Space_Grotesk } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 
@@ -17,11 +17,18 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-space",
+  display: "swap",
+});
+
 const siteUrl = "https://zap-link.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "ZapLink — Gerador de Link WhatsApp Grátis",
+  title: "GeraLinkZap — Gerador de Link WhatsApp Grátis",
   description:
     "Gere um link direto para conversa no WhatsApp com mensagem pré-definida e QR Code. 100% grátis, sem cadastro, sem instalar nada. Crie agora em segundos!",
   keywords: [
@@ -36,17 +43,17 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: siteUrl },
   openGraph: {
-    title: "ZapLink — Gerador de Link WhatsApp Grátis",
+    title: "GeraLinkZap — Gerador de Link WhatsApp Grátis",
     description:
       "Crie links diretos para WhatsApp com QR Code em segundos. 100% grátis, sem cadastro.",
     type: "website",
     url: siteUrl,
-    siteName: "ZapLink",
+    siteName: "GeraLinkZap",
     locale: "pt_BR",
   },
   twitter: {
     card: "summary_large_image",
-    title: "ZapLink — Gerador de Link WhatsApp Grátis",
+    title: "GeraLinkZap — Gerador de Link WhatsApp Grátis",
     description:
       "Crie links diretos para WhatsApp com QR Code em segundos. 100% grátis.",
   },
@@ -56,7 +63,7 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  name: "ZapLink",
+  name: "GeraLinkZap",
   url: siteUrl,
   description:
     "Gerador gratuito de link direto para WhatsApp com mensagem pré-definida e QR Code.",
@@ -71,42 +78,42 @@ const faqJsonLd = {
   mainEntity: [
     {
       "@type": "Question",
-      name: "O que é um link direto para WhatsApp?",
+      name: "O que é o GeraLinkZap?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "É um link no formato wa.me/número que abre uma conversa direto no WhatsApp, sem precisar salvar o contato.",
+        text: "É uma ferramenta para gerar links diretos para WhatsApp com mensagem pré-definida e QR Code. No plano gratuito, funciona sem cadastro. Com o plano Pro, você cria links curtos personalizados com painel e estatísticas.",
       },
     },
     {
       "@type": "Question",
-      name: "Como gerar um link para WhatsApp com mensagem?",
+      name: "Preciso criar uma conta para usar?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Preencha o número e a mensagem desejada no formulário e clique em Gerar Link. O link vai incluir sua mensagem pré-definida automaticamente.",
+        text: "Para gerar links wa.me e QR Codes, não. Para criar links curtos e acessar o painel, você precisa de uma conta gratuita.",
       },
     },
     {
       "@type": "Question",
-      name: "Precisa pagar ou criar conta?",
+      name: "Qual a diferença entre o plano Free e o Pro?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Não. O ZapLink é 100% gratuito e não exige cadastro.",
+        text: "O Free permite criar 1 link curto. O Pro (R$19 único, vitalício) desbloqueia links ilimitados, slug personalizado, painel com estatísticas, links sem expiração e suporte prioritário.",
       },
     },
     {
       "@type": "Question",
-      name: "Funciona para WhatsApp Business?",
+      name: "Os links curtos expiram?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Sim! O link gerado funciona tanto para números pessoais quanto para o WhatsApp Business.",
+        text: "Sim, no plano Free os links expiram após 90 dias. No plano Pro, todos os links são permanentes e nunca expiram.",
       },
     },
     {
       "@type": "Question",
-      name: "O link gerado expira?",
+      name: "O pagamento do Pro é recorrente?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Não. Os links wa.me são permanentes e não expiram.",
+        text: "Não. Você paga R$19 uma única vez e tem acesso vitalício ao GeraLinkZap Pro. Sem assinatura, sem renovação automática.",
       },
     },
   ],
@@ -132,7 +139,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className="font-[family-name:var(--font-dm)] bg-zap-bg text-zap-text min-h-screen overflow-x-hidden"
+        className={`${spaceGrotesk.variable} font-[family-name:var(--font-dm)] bg-zap-bg text-zap-text min-h-screen overflow-x-hidden`}
         style={{ backgroundColor: "#0A0E0B", color: "#E8F0EA" }}
       >
         {children}

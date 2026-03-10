@@ -12,7 +12,7 @@ interface HistoryItem {
   createdAt: number;
 }
 
-const STORAGE_KEY = "zaplink_history";
+const STORAGE_KEY = "GeraLinkZap_history";
 
 function loadHistory(): HistoryItem[] {
   try {
@@ -482,7 +482,14 @@ export default function GeneratorCard() {
       )}
 
       {/* Toast */}
-      {toast && <Toast key={toast.key} message={toast.msg} warn={toast.warn} />}
+      {toast && (
+        <Toast
+          key={toast.key}
+          message={toast.msg}
+          warn={toast.warn}
+          onDone={() => setToast(null)}
+        />
+      )}
     </div>
   );
 }

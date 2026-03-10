@@ -1,27 +1,27 @@
 const faqs = [
   {
-    q: "O que é um link direto para WhatsApp?",
-    a: "É um link no formato wa.me/número que abre uma conversa direto no WhatsApp, sem precisar salvar o contato. Ideal para negócios, atendimento e marketing.",
+    q: "O que é o GeraLinkZap?",
+    a: "É uma ferramenta para gerar links diretos para WhatsApp com mensagem pré-definida e QR Code. No plano gratuito, funciona sem cadastro. Com o plano Pro, você cria links curtos personalizados com painel de controle e estatísticas de cliques.",
   },
   {
-    q: "Como gerar um link para WhatsApp com mensagem?",
-    a: "Preencha o número e a mensagem desejada no formulário acima e clique em Gerar Link. O link vai incluir sua mensagem pré-definida automaticamente.",
+    q: "Preciso criar uma conta para usar?",
+    a: "Para gerar links wa.me e QR Codes, não — é 100% gratuito e sem cadastro. Para criar links curtos (/zap/slug) e acessar o painel com histórico, você precisa de uma conta gratuita.",
   },
   {
-    q: "Precisa pagar ou criar conta?",
-    a: "Não. O ZapLink é 100% gratuito e não exige cadastro. Gere links ilimitados sem nenhuma restrição.",
+    q: "Qual a diferença entre o plano Free e o Pro?",
+    a: "O Free permite criar 1 link curto. O Pro (R$19 único, vitalício) desbloqueia links ilimitados, slug personalizado, painel completo com estatísticas, links sem expiração e suporte prioritário.",
+  },
+  {
+    q: "Os links curtos expiram?",
+    a: "Sim, no plano Free os links expiram após 90 dias. No plano Pro, todos os links são permanentes e nunca expiram.",
   },
   {
     q: "Funciona para WhatsApp Business?",
-    a: "Sim! O link gerado funciona tanto para números pessoais quanto para o WhatsApp Business.",
+    a: "Sim! Os links gerados funcionam tanto para números pessoais quanto para o WhatsApp Business.",
   },
   {
-    q: "Para que serve o QR Code gerado?",
-    a: "O QR Code permite que qualquer pessoa aponte a câmera do celular e abra a conversa no WhatsApp direto — sem digitar nada. Ótimo para cartões de visita, flyers e redes sociais.",
-  },
-  {
-    q: "O link gerado expira?",
-    a: "Não. Os links wa.me são permanentes e não expiram. Você pode usar o mesmo link pelo tempo que quiser.",
+    q: "O pagamento do Pro é recorrente?",
+    a: "Não. Você paga R$19 uma única vez e tem acesso vitalício ao GeraLinkZap Pro. Sem assinatura, sem renovação automática, sem surpresas.",
   },
 ];
 
@@ -33,7 +33,7 @@ export default function FAQ() {
       aria-label="Perguntas frequentes"
     >
       <h2
-        className="font-[family-name:var(--font-syne)] font-extrabold text-2xl mb-6 text-center"
+        className="font-space font-bold text-2xl mb-6 text-center"
         style={{ color: "#E8F0EA" }}
       >
         Perguntas Frequentes
@@ -49,7 +49,7 @@ export default function FAQ() {
             style={{ borderBottom: i < faqs.length - 1 ? border : "none" }}
           >
             <summary
-              className="flex items-center justify-between px-7 py-5 cursor-pointer list-none text-sm font-[family-name:var(--font-syne)] font-bold select-none transition-colors duration-150 hover:text-[#00D96F]"
+              className="flex items-center justify-between px-7 py-5 cursor-pointer list-none text-sm font-space font-bold select-none transition-colors duration-150 hover:text-[#00D96F]"
               style={{ color: "#E8F0EA" }}
             >
               {faq.q}
