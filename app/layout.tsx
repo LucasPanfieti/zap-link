@@ -37,7 +37,8 @@ export const metadata: Metadata = {
   alternates: { canonical: siteUrl },
   openGraph: {
     title: "ZapLink — Gerador de Link WhatsApp Grátis",
-    description: "Crie links diretos para WhatsApp com QR Code em segundos. 100% grátis, sem cadastro.",
+    description:
+      "Crie links diretos para WhatsApp com QR Code em segundos. 100% grátis, sem cadastro.",
     type: "website",
     url: siteUrl,
     siteName: "ZapLink",
@@ -46,7 +47,8 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "ZapLink — Gerador de Link WhatsApp Grátis",
-    description: "Crie links diretos para WhatsApp com QR Code em segundos. 100% grátis.",
+    description:
+      "Crie links diretos para WhatsApp com QR Code em segundos. 100% grátis.",
   },
   robots: { index: true, follow: true },
 };
@@ -67,15 +69,54 @@ const faqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   mainEntity: [
-    { "@type": "Question", name: "O que é um link direto para WhatsApp?", acceptedAnswer: { "@type": "Answer", text: "É um link no formato wa.me/número que abre uma conversa direto no WhatsApp, sem precisar salvar o contato." } },
-    { "@type": "Question", name: "Como gerar um link para WhatsApp com mensagem?", acceptedAnswer: { "@type": "Answer", text: "Preencha o número e a mensagem desejada no formulário e clique em Gerar Link. O link vai incluir sua mensagem pré-definida automaticamente." } },
-    { "@type": "Question", name: "Precisa pagar ou criar conta?", acceptedAnswer: { "@type": "Answer", text: "Não. O ZapLink é 100% gratuito e não exige cadastro." } },
-    { "@type": "Question", name: "Funciona para WhatsApp Business?", acceptedAnswer: { "@type": "Answer", text: "Sim! O link gerado funciona tanto para números pessoais quanto para o WhatsApp Business." } },
-    { "@type": "Question", name: "O link gerado expira?", acceptedAnswer: { "@type": "Answer", text: "Não. Os links wa.me são permanentes e não expiram." } },
+    {
+      "@type": "Question",
+      name: "O que é um link direto para WhatsApp?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "É um link no formato wa.me/número que abre uma conversa direto no WhatsApp, sem precisar salvar o contato.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Como gerar um link para WhatsApp com mensagem?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Preencha o número e a mensagem desejada no formulário e clique em Gerar Link. O link vai incluir sua mensagem pré-definida automaticamente.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Precisa pagar ou criar conta?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Não. O ZapLink é 100% gratuito e não exige cadastro.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Funciona para WhatsApp Business?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Sim! O link gerado funciona tanto para números pessoais quanto para o WhatsApp Business.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "O link gerado expira?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Não. Os links wa.me são permanentes e não expiram.",
+      },
+    },
   ],
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html lang="pt-BR" className={`${syne.variable} ${dmSans.variable}`}>
       <head>

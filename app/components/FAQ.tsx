@@ -38,7 +38,10 @@ export default function FAQ() {
       >
         Perguntas Frequentes
       </h2>
-      <div className="rounded-3xl overflow-hidden" style={{ background: "#111713", border }}>
+      <div
+        className="rounded-3xl overflow-hidden"
+        style={{ background: "#111713", border }}
+      >
         {faqs.map((faq, i) => (
           <details
             key={i}

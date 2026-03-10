@@ -24,7 +24,9 @@ export default function QRCodeDisplay({ url }: Props) {
     }
 
     generate();
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, [url]);
 
   const handleDownload = () => {
@@ -45,7 +47,10 @@ export default function QRCodeDisplay({ url }: Props) {
       >
         QR Code
       </p>
-      <div className="inline-block bg-white rounded-2xl p-4" style={{ boxShadow: "0 0 40px rgba(0,217,111,0.15)" }}>
+      <div
+        className="inline-block bg-white rounded-2xl p-4"
+        style={{ boxShadow: "0 0 40px rgba(0,217,111,0.15)" }}
+      >
         <canvas ref={canvasRef} className="rounded-lg" />
       </div>
       <p className="text-xs mt-3 mb-4" style={{ color: "#6B7D70" }}>

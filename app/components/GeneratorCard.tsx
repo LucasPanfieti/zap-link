@@ -31,8 +31,10 @@ function saveToHistory(item: HistoryItem) {
 
 function formatPhone(value: string): string {
   const digits = value.replace(/\D/g, "").slice(0, 11);
-  if (digits.length > 10) return digits.replace(/^(\d{2})(\d{5})(\d{4})$/, "($1) $2-$3");
-  if (digits.length > 6) return digits.replace(/^(\d{2})(\d{4})(\d+)$/, "($1) $2-$3");
+  if (digits.length > 10)
+    return digits.replace(/^(\d{2})(\d{5})(\d{4})$/, "($1) $2-$3");
+  if (digits.length > 6)
+    return digits.replace(/^(\d{2})(\d{4})(\d+)$/, "($1) $2-$3");
   if (digits.length > 2) return digits.replace(/^(\d{2})(\d+)$/, "($1) $2");
   return digits;
 }
@@ -44,7 +46,11 @@ export default function GeneratorCard() {
   const [showResult, setShowResult] = useState(false);
   const [showQr, setShowQr] = useState(false);
   const [copyLabel, setCopyLabel] = useState("COPIAR");
-  const [toast, setToast] = useState<{ msg: string; warn?: boolean; key: number } | null>(null);
+  const [toast, setToast] = useState<{
+    msg: string;
+    warn?: boolean;
+    key: number;
+  } | null>(null);
   const [history, setHistory] = useState<HistoryItem[]>([]);
   const [showHistory, setShowHistory] = useState(false);
   const resultRef = useRef<HTMLDivElement>(null);
@@ -79,7 +85,14 @@ export default function GeneratorCard() {
     saveToHistory({ url, phone, message, createdAt: Date.now() });
     refreshHistory();
 
-    setTimeout(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }), 120);
+    setTimeout(
+      () =>
+        resultRef.current?.scrollIntoView({
+          behavior: "smooth",
+          block: "nearest",
+        }),
+      120,
+    );
   };
 
   const handleCopy = async () => {
@@ -91,9 +104,15 @@ export default function GeneratorCard() {
   };
 
   const handleShare = async () => {
-    if (!generatedUrl) { showToast("⚠️ Gere um link primeiro!", true); return; }
+    if (!generatedUrl) {
+      showToast("⚠️ Gere um link primeiro!", true);
+      return;
+    }
     if (navigator.share) {
-      await navigator.share({ title: "Meu link do WhatsApp", url: generatedUrl });
+      await navigator.share({
+        title: "Meu link do WhatsApp",
+        url: generatedUrl,
+      });
     } else {
       await handleCopy();
     }
@@ -122,7 +141,14 @@ export default function GeneratorCard() {
     setShowQr(false);
     setShowHistory(false);
     showToast("✦ Link carregado do histórico!");
-    setTimeout(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }), 120);
+    setTimeout(
+      () =>
+        resultRef.current?.scrollIntoView({
+          behavior: "smooth",
+          block: "nearest",
+        }),
+      120,
+    );
   };
 
   const border = "1px solid rgba(0,217,111,0.15)";
@@ -130,7 +156,10 @@ export default function GeneratorCard() {
   return (
     <div className="relative z-10 max-w-[680px] mx-auto px-6 mb-20 animate-fade-up-3">
       {/* CARD */}
-      <div className="rounded-3xl overflow-hidden" style={{ background: "#111713", border }}>
+      <div
+        className="rounded-3xl overflow-hidden"
+        style={{ background: "#111713", border }}
+      >
         {/* INPUTS */}
         <div className="p-10">
           {/* Phone */}
@@ -162,7 +191,8 @@ export default function GeneratorCard() {
                 }}
                 onFocus={(e) => {
                   e.currentTarget.style.borderColor = "#00D96F";
-                  e.currentTarget.style.boxShadow = "0 0 0 3px rgba(0,217,111,0.3)";
+                  e.currentTarget.style.boxShadow =
+                    "0 0 0 3px rgba(0,217,111,0.3)";
                 }}
                 onBlur={(e) => {
                   e.currentTarget.style.borderColor = "rgba(255,255,255,0.06)";
@@ -179,7 +209,9 @@ export default function GeneratorCard() {
               style={{ color: "#6B7D70" }}
             >
               Mensagem pré-definida{" "}
-              <span className="normal-case tracking-normal opacity-50">(opcional)</span>
+              <span className="normal-case tracking-normal opacity-50">
+                (opcional)
+              </span>
             </label>
             <textarea
               value={message}
@@ -196,14 +228,18 @@ export default function GeneratorCard() {
               }}
               onFocus={(e) => {
                 e.currentTarget.style.borderColor = "#00D96F";
-                e.currentTarget.style.boxShadow = "0 0 0 3px rgba(0,217,111,0.3)";
+                e.currentTarget.style.boxShadow =
+                  "0 0 0 3px rgba(0,217,111,0.3)";
               }}
               onBlur={(e) => {
                 e.currentTarget.style.borderColor = "rgba(255,255,255,0.06)";
                 e.currentTarget.style.boxShadow = "none";
               }}
             />
-            <div className="text-right text-xs mt-1.5" style={{ color: "#6B7D70" }}>
+            <div
+              className="text-right text-xs mt-1.5"
+              style={{ color: "#6B7D70" }}
+            >
               {message.length} / 200
             </div>
           </div>
@@ -222,12 +258,14 @@ export default function GeneratorCard() {
               onMouseEnter={(e) => {
                 e.currentTarget.style.background = "#00B85C";
                 e.currentTarget.style.transform = "translateY(-2px)";
-                e.currentTarget.style.boxShadow = "0 12px 40px rgba(0,217,111,0.3)";
+                e.currentTarget.style.boxShadow =
+                  "0 12px 40px rgba(0,217,111,0.3)";
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.background = "#00D96F";
                 e.currentTarget.style.transform = "translateY(0)";
-                e.currentTarget.style.boxShadow = "0 8px 32px rgba(0,217,111,0.3)";
+                e.currentTarget.style.boxShadow =
+                  "0 8px 32px rgba(0,217,111,0.3)";
               }}
             >
               <BoltIcon className="w-5 h-5" />
@@ -287,7 +325,10 @@ export default function GeneratorCard() {
             className="px-10 pb-10 pt-8 animate-fade-up"
             style={{ borderTop: border }}
           >
-            <p className="text-xs font-medium uppercase tracking-widest mb-3" style={{ color: "#6B7D70" }}>
+            <p
+              className="text-xs font-medium uppercase tracking-widest mb-3"
+              style={{ color: "#6B7D70" }}
+            >
               ✦ Seu link gerado
             </p>
 
@@ -307,7 +348,8 @@ export default function GeneratorCard() {
                 onClick={handleCopy}
                 className="shrink-0 rounded-lg px-3.5 py-1.5 text-xs font-[family-name:var(--font-syne)] font-bold transition-all duration-200"
                 style={{
-                  background: copyLabel === "COPIAR" ? "rgba(0,217,111,0.12)" : "#00D96F",
+                  background:
+                    copyLabel === "COPIAR" ? "rgba(0,217,111,0.12)" : "#00D96F",
                   border,
                   color: copyLabel === "COPIAR" ? "#00D96F" : "#0A0E0B",
                 }}
@@ -326,8 +368,12 @@ export default function GeneratorCard() {
                   color: "#0A0E0B",
                   boxShadow: "0 4px 20px rgba(0,217,111,0.25)",
                 }}
-                onMouseEnter={(e) => (e.currentTarget.style.background = "#00B85C")}
-                onMouseLeave={(e) => (e.currentTarget.style.background = "#00D96F")}
+                onMouseEnter={(e) =>
+                  (e.currentTarget.style.background = "#00B85C")
+                }
+                onMouseLeave={(e) =>
+                  (e.currentTarget.style.background = "#00D96F")
+                }
               >
                 <WhatsAppIcon className="w-4 h-4 fill-current" />
                 Abrir no WhatsApp
@@ -339,7 +385,9 @@ export default function GeneratorCard() {
                 style={{
                   background: "#161C18",
                   color: showQr ? "#00D96F" : "#E8F0EA",
-                  border: showQr ? "1px solid #00D96F" : "1px solid rgba(255,255,255,0.07)",
+                  border: showQr
+                    ? "1px solid #00D96F"
+                    : "1px solid rgba(255,255,255,0.07)",
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.borderColor = "#00D96F";
@@ -347,7 +395,8 @@ export default function GeneratorCard() {
                 }}
                 onMouseLeave={(e) => {
                   if (!showQr) {
-                    e.currentTarget.style.borderColor = "rgba(255,255,255,0.07)";
+                    e.currentTarget.style.borderColor =
+                      "rgba(255,255,255,0.07)";
                     e.currentTarget.style.color = "#E8F0EA";
                   }
                 }}
@@ -378,7 +427,9 @@ export default function GeneratorCard() {
             onMouseLeave={(e) => (e.currentTarget.style.color = "#6B7D70")}
           >
             <span>🕓 Histórico ({history.length})</span>
-            <span style={{ fontSize: "0.65rem" }}>{showHistory ? "▲ Fechar" : "▼ Ver"}</span>
+            <span style={{ fontSize: "0.65rem" }}>
+              {showHistory ? "▲ Fechar" : "▼ Ver"}
+            </span>
           </button>
 
           {showHistory && (
@@ -395,12 +446,25 @@ export default function GeneratorCard() {
                 >
                   <WhatsAppIcon className="w-4 h-4 shrink-0 fill-[#00D96F]" />
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm truncate" style={{ color: "#E8F0EA" }}>{item.phone}</p>
+                    <p
+                      className="text-sm truncate"
+                      style={{ color: "#E8F0EA" }}
+                    >
+                      {item.phone}
+                    </p>
                     {item.message && (
-                      <p className="text-xs truncate mt-0.5" style={{ color: "#6B7D70" }}>{item.message}</p>
+                      <p
+                        className="text-xs truncate mt-0.5"
+                        style={{ color: "#6B7D70" }}
+                      >
+                        {item.message}
+                      </p>
                     )}
                   </div>
-                  <span className="text-xs shrink-0" style={{ color: "#6B7D70" }}>
+                  <span
+                    className="text-xs shrink-0"
+                    style={{ color: "#6B7D70" }}
+                  >
                     {new Date(item.createdAt).toLocaleDateString("pt-BR")}
                   </span>
                 </button>
